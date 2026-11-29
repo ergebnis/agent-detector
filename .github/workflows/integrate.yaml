@@ -542,6 +542,10 @@ jobs:
         if: "matrix.dependencies != 'locked'"
         run: "composer config platform.php --ansi --unset"
 
+      - name: "Remove incompatible dependencies with composer"
+        if: "matrix.dependencies != 'locked'"
+        run: "composer remove ergebnis/php-cs-fixer-config --ansi --dev --no-interaction --no-progress --no-update"
+
       - name: "Install ${{ matrix.dependencies }} dependencies with composer"
         uses: "ergebnis/.github/actions/composer/install@4a1908a951ce901345ab99b4fcc820a6e775a512" # 1.17.0
         with:
